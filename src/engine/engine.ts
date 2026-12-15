@@ -45,7 +45,8 @@ function interpMatrix(
   vals: (number | null)[][],
   col: number, // 0-based
 ): number {
-  const m = Math.min(matchAsc(len, lens), lens.length - 1);
+  // MATCH is zero-based here; the last usable interpolation pair starts at the penultimate row.
+  const m = Math.min(matchAsc(len, lens), lens.length - 2);
   const v1 = vals[m]?.[col] ?? 0;
   const v2 = vals[m + 1]?.[col] ?? v1;
   const l1 = lens[m];
