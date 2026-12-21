@@ -104,7 +104,7 @@ export function SectionGroup({ title, hint, value, onChange, lenLabel = 'Дли�
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-sm font-semibold">
           {t && <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${t.badge}`}>{t.badgeText}</span>}
-          {title}
+          {title} {filledCount>0 && <span className="su-chip su-done">Введено строк · {filledCount}</span>}
         </CardTitle>
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </CardHeader>

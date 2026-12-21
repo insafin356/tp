@@ -72,7 +72,7 @@ function ModeSwitch({ mode, onChange }: { mode: 'tp' | 'stroy'; onChange: (m: 't
 function Shell() {
   const [more,setMore]=useState(false);
   const [tab, setTab] = useState<Tab>('calc');
-  const { input, setInput } = useApp();
+  const { input, setInput, totals, hasErrors } = useApp();
   const mode = input.mode ?? null;
 
   if (mode === null) {
@@ -105,12 +105,7 @@ function Shell() {
             <img src={`${import.meta.env.BASE_URL}icon-192.png`} width={44} height={44} alt="" className="shrink-0 rounded-[10px]" />
             ТП · Газопровод
           </h1>
-          <input
-            className="w-40 rounded-md border bg-transparent px-2 py-1 text-xs"
-            aria-label="Расчёт подготовил" placeholder="Расчёт подготовил"
-            value={input.preparedBy}
-            onChange={(e) => setInput((p) => ({ ...p, preparedBy: e.target.value }))}
-          />
+          
         </div>
         <nav aria-label="Разделы" className={more ? "tp-nav expanded" : "tp-nav"}>
           {TABS.map((t) => (
@@ -128,6 +123,7 @@ function Shell() {
         </nav>
         <ModeSwitch mode={mode} onChange={(m) => setInput((p) => ({ ...p, mode: m }))} />
       </header>
+      {tab==='calc' && <button className="su-total" onClick={()=>setTab('totals')}><span>Итоги →</span><strong>{hasErrors?'Проверьте ввод':totals.grand.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' тыс. ₽'}</strong></button>}
       <p className="no-print px-4 pt-3 text-sm text-muted-foreground">{mode==='tp'?'Расчёт стоимости технологического присоединения':'Расчёт стоимости строительства газопровода'}</p>
       <main className="flex-1 px-4 pt-4">
         {tab === 'calc' && <CalcPage />}

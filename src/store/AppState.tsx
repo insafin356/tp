@@ -83,7 +83,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setInput = useCallback((updater: (prev: CalcInput) => CalcInput) => {
     setInputState((prev) => {
       const next = updater(prev);
-      void saveDraft('calc', next);
+      void saveDraft('calc', next).then(()=>window.dispatchEvent(new Event('suite-saved'))).catch(()=>window.dispatchEvent(new Event('suite-save-error')));
       return next;
     });
   }, []);
@@ -158,9 +158,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const removeHistory = useCallback(async (id: string) => {
+    const old=history.find(h=>h.id===id);
     await deleteHistory(id);
     setHistory((h) => h.filter((r) => r.id !== id));
-  }, []);
+    if(old)window.dispatchEvent(new CustomEvent('suite-history',{detail:async()=>{await saveHistory(old);setHistory(h=>h.some(r=>r.id===id)?h:[old,...h])}}))
+  }, [history]);
 
   const resetAll = useCallback(() => {
     const i = emptyInput();

@@ -29,8 +29,12 @@ export default function CalcPage() {
     pipesPE: sectionDiamOptions(ref, 'pipesPE'),
   }), [ref]);
 
+  const [undo,setUndo]=useState<{restored:typeof input,clean:typeof input}|null>(null);
   const clearAll = () => {
-    setInput((prev) => ({ ...emptyInput(), mode: prev.mode }));
+    const restored=input;
+    const clean={ ...emptyInput(),mode:input.mode };
+    setInput(()=>clean);
+    setUndo({restored,clean});window.setTimeout(()=>setUndo(u=>u?.clean===clean?null:u),20000);
     setConfirmClear(false);
   };
 
@@ -41,10 +45,12 @@ export default function CalcPage() {
     <div className="space-y-4 pb-4">
       <Card className="border-primary/40 bg-primary/5">
         <CardContent className="pt-4">
+          {undo && JSON.stringify(undo.clean)===JSON.stringify(input) && <Button onClick={()=>{setInput(()=>undo.restored);setUndo(null)}}>Вернуть очищенный расчёт</Button>}
+          <details className="mb-3 text-sm"><summary>Реквизиты расчёта <small id="tp-save-state"></small></summary><label>Расчёт подготовил<Input value={input.preparedBy} onChange={e=>set({preparedBy:e.target.value})}/></label></details>
           <div className="tp-object flex items-start justify-between gap-2">
             <div className="flex-1">
               <Label className="text-xs text-muted-foreground">Объект</Label>
-              <Input
+              <textarea rows={2} className="w-full rounded-md border bg-transparent p-2 text-sm" aria-label="Объект"
                 value={input.objectName}
                 onChange={(e) => set({ objectName: e.target.value })}
                 placeholder="Строительство наружного газопровода до границы земельного участка"
