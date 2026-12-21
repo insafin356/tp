@@ -23,7 +23,7 @@ function Landing({ onSelect }: { onSelect: (mode: 'tp' | 'stroy') => void }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-8">
       <h1 className="text-center text-lg font-bold leading-snug sm:text-xl">
-        Расчет стоимости строительства газопровода по НЦС 81-02-15
+        ТП — расчёт стоимости подключения и строительства газопровода
       </h1>
       <p className="text-center text-sm text-muted-foreground">Выберите вид расчёта:</p>
       <button
@@ -102,7 +102,7 @@ function Shell() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="flex items-center gap-3 text-lg font-semibold leading-snug sm:text-xl">
             <img src={`${import.meta.env.BASE_URL}icon-192.png`} width={44} height={44} alt="" className="shrink-0 rounded-[10px]" />
-            Расчет стоимости строительства газопровода по НЦС 81-02-15
+            ТП — расчёт стоимости подключения и строительства газопровода
           </h1>
           <input
             className="w-40 rounded-md border bg-transparent px-2 py-1 text-xs"

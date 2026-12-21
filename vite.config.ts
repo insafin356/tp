@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon-192.png', 'icon-512.png', 'templates/itogi-template.xlsx'],
       manifest: {
-        name: 'НЦС - INSAFIN',
-        short_name: 'НЦС - INSAFIN',
+        name: 'ТП - INSAFIN',
+        short_name: 'ТП',
         description: 'Расчет стоимости строительства газопровода по НЦС 81-02-15',
         start_url: '.',
         scope: '.',
