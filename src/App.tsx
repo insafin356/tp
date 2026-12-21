@@ -52,24 +52,25 @@ function Landing({ onSelect }: { onSelect: (mode: 'tp' | 'stroy') => void }) {
 function ModeSwitch({ mode, onChange }: { mode: 'tp' | 'stroy'; onChange: (m: 'tp' | 'stroy') => void }) {
   const base = 'shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors';
   return (
-    <div className="mt-2 flex gap-1">
+    <div className="tp-modes mt-2 flex gap-1">
       <button
-        onClick={() => onChange('tp')}
+        aria-pressed={mode==='tp'} onClick={() => onChange('tp')}
         className={`${base} ${mode === 'tp' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
       >
-        Расчет стоимости ТП
+        Подключение
       </button>
       <button
-        onClick={() => onChange('stroy')}
+        aria-pressed={mode==='stroy'} onClick={() => onChange('stroy')}
         className={`${base} ${mode === 'stroy' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
       >
-        Расчет стоимости строительства
+        Строительство
       </button>
     </div>
   );
 }
 
 function Shell() {
+  const [more,setMore]=useState(false);
   const [tab, setTab] = useState<Tab>('calc');
   const { input, setInput } = useApp();
   const mode = input.mode ?? null;
@@ -102,20 +103,20 @@ function Shell() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="flex items-center gap-3 text-lg font-semibold leading-snug sm:text-xl">
             <img src={`${import.meta.env.BASE_URL}icon-192.png`} width={44} height={44} alt="" className="shrink-0 rounded-[10px]" />
-            ТП — расчёт стоимости подключения и строительства газопровода
+            ТП · Газопровод
           </h1>
           <input
             className="w-40 rounded-md border bg-transparent px-2 py-1 text-xs"
-            placeholder="Расчет подготовил"
+            aria-label="Расчёт подготовил" placeholder="Расчёт подготовил"
             value={input.preparedBy}
             onChange={(e) => setInput((p) => ({ ...p, preparedBy: e.target.value }))}
           />
         </div>
-        <nav className="mt-2 flex gap-1 overflow-x-auto">
+        <nav aria-label="Разделы" className={more ? "tp-nav expanded" : "tp-nav"}>
           {TABS.map((t) => (
             <button
               key={t.id}
-              onClick={() => setTab(t.id)}
+              aria-current={tab===t.id?"page":undefined} onClick={() => {setTab(t.id);setMore(false)}}
               className={`shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                 tab === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'
               }`}
@@ -123,9 +124,11 @@ function Shell() {
               {t.label}
             </button>
           ))}
+          <button type="button" className="tp-more" aria-expanded={more} onClick={()=>setMore(!more)}>{more?'Свернуть':tab==='history'?'История ▾':tab==='refs'?'Справочники ▾':tab==='regress'?'Сверка ▾':'Ещё ▾'}</button>
         </nav>
         <ModeSwitch mode={mode} onChange={(m) => setInput((p) => ({ ...p, mode: m }))} />
       </header>
+      <p className="no-print px-4 pt-3 text-sm text-muted-foreground">{mode==='tp'?'Расчёт стоимости технологического присоединения':'Расчёт стоимости строительства газопровода'}</p>
       <main className="flex-1 px-4 pt-4">
         {tab === 'calc' && <CalcPage />}
         {tab === 'totals' && <TotalsPage />}
@@ -146,3 +149,4 @@ export default function App() {
     </AppProvider>
   );
 }
+

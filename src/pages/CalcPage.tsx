@@ -41,7 +41,7 @@ export default function CalcPage() {
     <div className="space-y-4 pb-4">
       <Card className="border-primary/40 bg-primary/5">
         <CardContent className="pt-4">
-          <div className="flex items-start justify-between gap-2">
+          <div className="tp-object flex items-start justify-between gap-2">
             <div className="flex-1">
               <Label className="text-xs text-muted-foreground">Объект</Label>
               <Input
