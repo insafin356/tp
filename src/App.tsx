@@ -25,12 +25,12 @@ function Landing({ onSelect }: { onSelect: (mode: 'tp' | 'stroy') => void }) {
       <h1 className="text-center text-lg font-bold leading-snug sm:text-xl">
         ТП — расчёт стоимости подключения и строительства газопровода
       </h1>
-      <p className="text-center text-sm text-muted-foreground">Выберите вид расчёта:</p>
+      <p className="text-center text-sm text-muted-foreground">Выберите задачу для нового расчёта</p>
       <button
         onClick={() => onSelect('tp')}
-        className="w-full max-w-md rounded-xl border-2 border-primary bg-card p-5 text-left shadow-sm transition-colors hover:bg-primary/5"
+        className="v3-landing w-full max-w-md rounded-xl border-2 border-primary bg-card p-5 text-left shadow-sm transition-colors hover:bg-primary/5"
       >
-        <div className="text-base font-bold text-primary">Расчет стоимости ТП</div>
+        <span className="v3-glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 13h8v6h4v-6h8v-3h-8V5h-4v5H2z"/></svg></span><div className="text-base font-bold text-primary">Расчет стоимости ТП</div>
         <div className="mt-1 text-sm text-muted-foreground">
           Технологическое присоединение: с налогом на прибыль и ставками C7.1 / C7.2
           (мониторинг выполнения ТУ и фактическое подключение).
@@ -38,9 +38,9 @@ function Landing({ onSelect }: { onSelect: (mode: 'tp' | 'stroy') => void }) {
       </button>
       <button
         onClick={() => onSelect('stroy')}
-        className="w-full max-w-md rounded-xl border-2 border-primary bg-card p-5 text-left shadow-sm transition-colors hover:bg-primary/5"
+        className="v3-landing w-full max-w-md rounded-xl border-2 border-primary bg-card p-5 text-left shadow-sm transition-colors hover:bg-primary/5"
       >
-        <div className="text-base font-bold text-primary">Расчет стоимости строительства</div>
+        <span className="v3-glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 21h20M4 20V4h11v16M15 10h5v10M8 8h3m-3 4h3m-3 4h3"/></svg></span><div className="text-base font-bold text-primary">Расчет стоимости строительства</div>
         <div className="mt-1 text-sm text-muted-foreground">
           Без налога на прибыль и без ставок C7.1 / C7.2. Уменьшенный вид итогов и экспорта.
         </div>

@@ -40,6 +40,11 @@ export default function CalcPage() {
 
   const ehzRow = rows.find((r) => r.key === 'ehz');
   const filledCount = rows.length;
+  const sectionCost=(key:string)=>{
+   const lines=rows.filter(r=>r.key.replace(/[0-9]+$/,'')===key);
+   if(!lines.length)return 'Нет позиций';
+   return 'Позиций · '+lines.length+' · '+(lines.some(r=>r.error)?'Проверьте ввод':fmt(lines.reduce((s,r)=>s+r.total,0))+' тыс. ₽ с НДС')
+  };
 
   return (
     <div className="space-y-4 pb-4">
@@ -96,97 +101,97 @@ export default function CalcPage() {
         <span className="rounded-full border border-[#92D050] bg-[#E2F0D9] px-2 py-1 text-green-950">■ ТП</span>
       </div>
 
-      <SectionGroup
+      <details className="v3-fold tp-section" open><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 6h20v4H2zM6 10v8m12-8v8M2 18h20"/></svg></span><span>Монтаж надземного газопровода (сталь)<small className="v3-sub">{sectionCost("steelAbove")}</small></span></summary><SectionGroup
         title="Монтаж надземного газопровода (сталь)"
         hint="Справочники 1 и 2, до 3 участков"
         value={input.steelAbove}
         onChange={(v) => set({ steelAbove: v })}
         tone="steel"
         diamOptions={diam.steelAbove}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка СТ подземного газопровода (открытый способ)<small className="v3-sub">{sectionCost("steelOpen")}</small></span></summary><SectionGroup
         title="Укладка СТ подземного газопровода (открытый способ)"
         value={input.steelOpen}
         onChange={(v) => set({ steelOpen: v })}
         tone="steel"
         diamOptions={diam.steelOpen}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Устройство стального футляра<small className="v3-sub">{sectionCost("casing")}</small></span></summary><SectionGroup
         title="Устройство стального футляра"
         value={input.casing}
         onChange={(v) => set({ casing: v })}
         tone="steel"
         diamOptions={diam.casing}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (сталь)<small className="v3-sub">{sectionCost("steelHDD")}</small></span></summary><SectionGroup
         title="Устройство ННБ (сталь)"
         hint="Справочник 3"
         value={input.steelHDD}
         onChange={(v) => set({ steelHDD: v })}
         tone="steel"
         diamOptions={diam.steelHDD}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр СТ труб<small className="v3-sub">{sectionCost("pullST")}</small></span></summary><SectionGroup
         title="Протаскивание в футляр СТ труб"
         hint="Справочник 5"
         value={input.pullST}
         onChange={(v) => set({ pullST: v })}
         tone="steel"
         diamOptions={diam.pullST}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость СТ труб<small className="v3-sub">{sectionCost("pipesST")}</small></span></summary><SectionGroup
         title="Стоимость СТ труб"
         value={input.pipesST}
         onChange={(v) => set({ pipesST: v })}
         tone="steel"
         diamOptions={diam.pipesST}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода ТП (открытый способ)<small className="v3-sub">{sectionCost("tpOpen")}</small></span></summary><SectionGroup
         title="Укладка ПЭ газопровода ТП (открытый способ)"
         hint="Справочник 6"
         value={input.tpOpen}
         onChange={(v) => set({ tpOpen: v })}
         tone="tp"
         diamOptions={diam.tpOpen}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>ННБ ТП ПЭ<small className="v3-sub">{sectionCost("tpHDD")}</small></span></summary><SectionGroup
         title="ННБ ТП ПЭ"
         value={input.tpHDD}
         onChange={(v) => set({ tpHDD: v })}
         tone="tp"
         diamOptions={diam.tpHDD}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода (открытый способ)<small className="v3-sub">{sectionCost("peOpen")}</small></span></summary><SectionGroup
         title="Укладка ПЭ газопровода (открытый способ)"
         value={input.peOpen}
         onChange={(v) => set({ peOpen: v })}
         tone="pe"
         diamOptions={diam.peOpen}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (ПЭ)<small className="v3-sub">{sectionCost("peHDD")}</small></span></summary><SectionGroup
         title="Устройство ННБ (ПЭ)"
         value={input.peHDD}
         onChange={(v) => set({ peHDD: v })}
         tone="pe"
         diamOptions={diam.peHDD}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр ПЭ труб<small className="v3-sub">{sectionCost("pullPE")}</small></span></summary><SectionGroup
         title="Протаскивание в футляр ПЭ труб"
         value={input.pullPE}
         onChange={(v) => set({ pullPE: v })}
         tone="pe"
         diamOptions={diam.pullPE}
-      />
-      <SectionGroup
+      /></details>
+      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость ПЭ труб<small className="v3-sub">{sectionCost("pipesPE")}</small></span></summary><SectionGroup
         title="Стоимость ПЭ труб"
         hint="Участки 2 и 3 — с коэффициентом 1,1 (как в Excel)"
         value={input.pipesPE}
         onChange={(v) => set({ pipesPE: v })}
         tone="pe"
         diamOptions={diam.pipesPE}
-      />
+      /></details>
 
-      <Card>
+      <details className="v3-fold"><summary>Дополнительно · оборудование, ЭХЗ и валка</summary><Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold">Оборудование и дополнительные работы</CardTitle>
         </CardHeader>
@@ -230,9 +235,10 @@ export default function CalcPage() {
             }
           />
         </CardContent>
-      </Card>
-
-      {input.mode !== 'stroy' && (
+      </Card></details>
+      {!hasErrors && totals.totalWithVat>0 && <section className="v3-box"><h3>Состав работ с НДС · тыс. ₽</h3>
+      {([['СМР',totals.smrWithVat],['ПИР',totals.pirWithVat]] as const).map(([label,n])=><div key={label} className="v3-track">{label} · <b>{fmt(n)}</b><progress max={totals.totalWithVat} value={Math.max(n,0)}/></div>)}<small>Только СМР и ПИР. Все начисления — в «Итогах».</small></section>}
+      {input.mode !== 'stroy'  && (
         <PointConnection point={input.point} onChange={(p) => set({ point: p })} />
       )}
 
