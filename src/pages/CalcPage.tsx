@@ -49,6 +49,16 @@ export default function CalcPage() {
     };
     return [byMode('stroy'),byMode('tp')];
   },[input,ref]);
+  const [step41,go41]=useState(-1);
+  const phase=input.mode==='stroy'&&step41===4?5:step41;
+  const steps=['Сталь','ПЭ для ТП','Полиэтилен','Дополнительно','Присоединение','Проверка'];
+  const move41=(i:number)=>{
+    go41(i);
+    requestAnimationFrame(()=>{
+      if(i>=0&&i<4)jumpSection([0,6,8,12][i]);
+      else if(i>=4)document.getElementById(i===4?'point41':'check41')?.scrollIntoView({block:'start'});
+    })
+  }
   const jumpSection=(index:number)=>{
     const el=document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold')[index];
     if(!el)return;
@@ -112,8 +122,9 @@ export default function CalcPage() {
 
       <section className="iv-screen v3-box">
       <h3>Маршрут расчёта</h3>
-      <div className="iv-tools">{['1 · Сталь','2 · ПЭ для ТП','3 · Полиэтилен','4 · Дополнительно'].map((text,i)=><button type="button" className="iv-btn" key={text} onClick={()=>jumpSection([0,6,8,12][i])}>{text}</button>)}</div>
-      <button className="iv-btn" type="button" onClick={()=>document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}>Только заполненные участки</button>
+      <div className="iv-tools pro41"><button className="iv-btn" aria-pressed={phase===-1} onClick={()=>move41(-1)}>Все разделы</button>{steps.map((text,i)=>i===4&&input.mode==='stroy'?null:<button type="button" className="iv-btn" key={text} aria-pressed={phase===i} onClick={()=>move41(i)}>{text}</button>)}</div>
+      {phase!==-1&&<p className="text-sm">Открыт раздел «{steps[phase]}». Итог учитывает все заполненные разделы.</p>}
+      <button className="iv-btn" type="button" onClick={()=>{go41(-1);document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}}>Только заполненные участки</button>
       {filledCount>0&&!hasErrors&&<details className="mt-4"><summary className="cursor-pointer">Сравнить режимы · тыс. ₽ с НДС</summary>
       <div className="iv-grid">{pair.map((sum,i)=><div className="iv-tile" key={i}><small>{i?'Подключение':'Строительство'}</small><strong>{sum===null?'—':fmt(sum)}</strong></div>)}</div>
       <small>{pair[1]===null?'Проверьте параметры точки присоединения и наличие ставок C7.1 и C7.2.':'При тех же объёмах. Подключение учитывает налог на прибыль и ставки C7.'}</small>
@@ -128,7 +139,7 @@ export default function CalcPage() {
         <span className="rounded-full border border-[#92D050] bg-[#E2F0D9] px-2 py-1 text-green-950">■ ТП</span>
       </div>
 
-      <details className="v3-fold tp-section" open><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 6h20v4H2zM6 10v8m12-8v8M2 18h20"/></svg></span><span>Монтаж надземного газопровода (сталь)<small className="v3-sub">{sectionCost("steelAbove")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" open><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 6h20v4H2zM6 10v8m12-8v8M2 18h20"/></svg></span><span>Монтаж надземного газопровода (сталь)<small className="v3-sub">{sectionCost("steelAbove")}</small></span></summary><SectionGroup
         title="Монтаж надземного газопровода (сталь)"
         hint="Справочники 1 и 2, до 3 участков"
         value={input.steelAbove}
@@ -136,21 +147,21 @@ export default function CalcPage() {
         tone="steel"
         diamOptions={diam.steelAbove}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка СТ подземного газопровода (открытый способ)<small className="v3-sub">{sectionCost("steelOpen")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка СТ подземного газопровода (открытый способ)<small className="v3-sub">{sectionCost("steelOpen")}</small></span></summary><SectionGroup
         title="Укладка СТ подземного газопровода (открытый способ)"
         value={input.steelOpen}
         onChange={(v) => set({ steelOpen: v })}
         tone="steel"
         diamOptions={diam.steelOpen}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Устройство стального футляра<small className="v3-sub">{sectionCost("casing")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Устройство стального футляра<small className="v3-sub">{sectionCost("casing")}</small></span></summary><SectionGroup
         title="Устройство стального футляра"
         value={input.casing}
         onChange={(v) => set({ casing: v })}
         tone="steel"
         diamOptions={diam.casing}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (сталь)<small className="v3-sub">{sectionCost("steelHDD")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (сталь)<small className="v3-sub">{sectionCost("steelHDD")}</small></span></summary><SectionGroup
         title="Устройство ННБ (сталь)"
         hint="Справочник 3"
         value={input.steelHDD}
@@ -158,7 +169,7 @@ export default function CalcPage() {
         tone="steel"
         diamOptions={diam.steelHDD}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр СТ труб<small className="v3-sub">{sectionCost("pullST")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр СТ труб<small className="v3-sub">{sectionCost("pullST")}</small></span></summary><SectionGroup
         title="Протаскивание в футляр СТ труб"
         hint="Справочник 5"
         value={input.pullST}
@@ -166,14 +177,14 @@ export default function CalcPage() {
         tone="steel"
         diamOptions={diam.pullST}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость СТ труб<small className="v3-sub">{sectionCost("pipesST")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==0} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость СТ труб<small className="v3-sub">{sectionCost("pipesST")}</small></span></summary><SectionGroup
         title="Стоимость СТ труб"
         value={input.pipesST}
         onChange={(v) => set({ pipesST: v })}
         tone="steel"
         diamOptions={diam.pipesST}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода ТП (открытый способ)<small className="v3-sub">{sectionCost("tpOpen")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==1} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода ТП (открытый способ)<small className="v3-sub">{sectionCost("tpOpen")}</small></span></summary><SectionGroup
         title="Укладка ПЭ газопровода ТП (открытый способ)"
         hint="Справочник 6"
         value={input.tpOpen}
@@ -181,35 +192,35 @@ export default function CalcPage() {
         tone="tp"
         diamOptions={diam.tpOpen}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>ННБ ТП ПЭ<small className="v3-sub">{sectionCost("tpHDD")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==1} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>ННБ ТП ПЭ<small className="v3-sub">{sectionCost("tpHDD")}</small></span></summary><SectionGroup
         title="ННБ ТП ПЭ"
         value={input.tpHDD}
         onChange={(v) => set({ tpHDD: v })}
         tone="tp"
         diamOptions={diam.tpHDD}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода (открытый способ)<small className="v3-sub">{sectionCost("peOpen")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==2} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h5l2 14h6l2-14h5M15 13a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span>Укладка ПЭ газопровода (открытый способ)<small className="v3-sub">{sectionCost("peOpen")}</small></span></summary><SectionGroup
         title="Укладка ПЭ газопровода (открытый способ)"
         value={input.peOpen}
         onChange={(v) => set({ peOpen: v })}
         tone="pe"
         diamOptions={diam.peOpen}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (ПЭ)<small className="v3-sub">{sectionCost("peHDD")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==2} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 5h20M3 9c5 0 4 10 9 10s5-10 9-10M6 4v3m12-3v3"/></svg></span><span>Устройство ННБ (ПЭ)<small className="v3-sub">{sectionCost("peHDD")}</small></span></summary><SectionGroup
         title="Устройство ННБ (ПЭ)"
         value={input.peHDD}
         onChange={(v) => set({ peHDD: v })}
         tone="pe"
         diamOptions={diam.peHDD}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр ПЭ труб<small className="v3-sub">{sectionCost("pullPE")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==2} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Протаскивание в футляр ПЭ труб<small className="v3-sub">{sectionCost("pullPE")}</small></span></summary><SectionGroup
         title="Протаскивание в футляр ПЭ труб"
         value={input.pullPE}
         onChange={(v) => set({ pullPE: v })}
         tone="pe"
         diamOptions={diam.pullPE}
       /></details>
-      <details className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость ПЭ труб<small className="v3-sub">{sectionCost("pipesPE")}</small></span></summary><SectionGroup
+      <details hidden={phase!==-1&&phase!==2} className="v3-fold tp-section" ><summary><span className="v3-glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 10h20v5H2zM6 7v11m12-11v11"/></svg></span><span>Стоимость ПЭ труб<small className="v3-sub">{sectionCost("pipesPE")}</small></span></summary><SectionGroup
         title="Стоимость ПЭ труб"
         hint="Участки 2 и 3 — с коэффициентом 1,1 (как в Excel)"
         value={input.pipesPE}
@@ -218,7 +229,7 @@ export default function CalcPage() {
         diamOptions={diam.pipesPE}
       /></details>
 
-      <details className="v3-fold"><summary>Дополнительно · оборудование, ЭХЗ и валка</summary><Card>
+      <details hidden={phase!==-1&&phase!==3} className="v3-fold"><summary>Дополнительно · оборудование, ЭХЗ и валка</summary><Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold">Оборудование и дополнительные работы</CardTitle>
         </CardHeader>
@@ -266,9 +277,12 @@ export default function CalcPage() {
       {!hasErrors && totals.totalWithVat>0 && <section className="v3-box"><h3>Состав работ с НДС · тыс. ₽</h3>
       {([['СМР',totals.smrWithVat],['ПИР',totals.pirWithVat]] as const).map(([label,n])=><div key={label} className="v3-track">{label} · <b>{fmt(n)}</b><progress max={totals.totalWithVat} value={Math.max(n,0)}/></div>)}<small>Только СМР и ПИР. Все начисления — в «Итогах».</small></section>}
       {input.mode !== 'stroy'  && (
-        <PointConnection point={input.point} onChange={(p) => set({ point: p })} />
+        <div id="point41" hidden={phase!==-1&&phase!==4}><div className="iv-tile pro41"><b>Точка присоединения · условная схема</b>
+<svg viewBox="0 0 300 56" width="100%" aria-hidden="true" style={{maxWidth:420}}><path d="M25 5V52M25 30H276" stroke="currentColor" strokeWidth="4"/><circle cx="25" cy="30" r="9" fill="var(--su-a)"/><path d="M254 26L275 6L296 26V50H254Z" fill="var(--su-bg)" stroke="currentColor" strokeWidth="2"/><text x="60" y="21" fill="currentColor" fontSize="13">К объекту</text></svg></div>
+        <PointConnection point={input.point} onChange={(p) => set({ point: p })} /></div>
       )}
 
+      <div id="check41" className="iv-tools">{phase!==-1&&<><button className="iv-btn" onClick={()=>move41(phase===5&&input.mode==='stroy'?3:phase-1)}>Назад</button><button className="iv-btn" onClick={()=>move41(phase===5?-1:phase===3&&input.mode==='stroy'?5:phase+1)}>{phase===5?'Все разделы':'Далее'}</button></>}</div>
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold">Проверка строк расчёта</CardTitle>
