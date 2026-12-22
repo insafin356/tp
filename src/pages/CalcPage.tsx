@@ -76,17 +76,7 @@ export default function CalcPage() {
       <Card className="border-primary/40 bg-primary/5">
         <CardContent className="pt-4">
           {undo && JSON.stringify(undo.clean)===JSON.stringify(input) && <Button onClick={()=>{setInput(()=>undo.restored);setUndo(null)}}>Вернуть очищенный расчёт</Button>}
-          <details className="mb-3 text-sm"><summary>Реквизиты расчёта <small id="tp-save-state"></small></summary><label>Расчёт подготовил<Input value={input.preparedBy} onChange={e=>set({preparedBy:e.target.value})}/></label></details>
-          <div className="tp-object flex items-start justify-between gap-2">
-            <div className="flex-1">
-              <Label className="text-xs text-muted-foreground">Объект</Label>
-              <textarea rows={2} className="w-full rounded-md border bg-transparent p-2 text-sm" aria-label="Объект"
-                value={input.objectName}
-                onChange={(e) => set({ objectName: e.target.value })}
-                placeholder="Строительство наружного газопровода до границы земельного участка"
-              />
-            </div>
-            {confirmClear ? (
+          <details className="mb-3 text-sm"><summary>Реквизиты и действия <small id="tp-save-state"></small></summary><label>Расчёт подготовил<Input value={input.preparedBy} onChange={e=>set({preparedBy:e.target.value})}/></label>            {confirmClear ? (
               <div className="flex shrink-0 gap-1 pt-4">
                 <Button size="sm" variant="destructive" onClick={clearAll}>Очистить</Button>
                 <Button size="sm" variant="outline" onClick={() => setConfirmClear(false)}>Отмена</Button>
@@ -101,8 +91,18 @@ export default function CalcPage() {
                 Очистить данные
               </Button>
             )}
+</details>
+          <div className="tp-object flex items-start justify-between gap-2">
+            <div className="flex-1">
+              <Label className="text-xs text-muted-foreground">Объект</Label>
+              <textarea rows={2} className="w-full rounded-md border bg-transparent p-2 text-sm" aria-label="Объект"
+                value={input.objectName}
+                onChange={(e) => set({ objectName: e.target.value })}
+                placeholder="Строительство наружного газопровода до границы земельного участка"
+              />
+            </div>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
+          <div className="sum42 mt-3 grid grid-cols-2 gap-2 text-sm">
             <div>
               <div className="text-xs text-muted-foreground">СМР + ПИР без НДС</div>
               <div className="text-lg font-semibold">{fmt(totals.base)} тыс. ₽</div>
@@ -121,10 +121,11 @@ export default function CalcPage() {
       </Card>
 
       <section className="iv-screen v3-box">
-      <h3>Маршрут расчёта</h3>
-      <div className="iv-tools pro41"><button className="iv-btn" aria-pressed={phase===-1} onClick={()=>move41(-1)}>Все разделы</button>{steps.map((text,i)=>i===4&&input.mode==='stroy'?null:<button type="button" className="iv-btn" key={text} aria-pressed={phase===i} onClick={()=>move41(i)}>{text}</button>)}</div>
+      <h3>Разделы расчёта</h3>
+      <div className="route42"><select className="select42" aria-label="Раздел расчёта" value={phase} onChange={e=>move41(Number(e.target.value))}><option value={-1}>Все разделы</option>{steps.map((text,i)=>i===4&&input.mode==='stroy'?null:<option key={text} value={i}>{text}</option>)}</select>
+      <button type="button" className="iv-btn" onClick={()=>move41(phase===-1?0:phase)}>{phase===-1?'По шагам':'К разделу'}</button></div>
       {phase!==-1&&<p className="text-sm">Открыт раздел «{steps[phase]}». Итог учитывает все заполненные разделы.</p>}
-      <button className="iv-btn" type="button" onClick={()=>{go41(-1);document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}}>Только заполненные участки</button>
+      <button className="iv-btn" type="button" onClick={()=>{go41(-1);document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}}>Развернуть заполненные</button>
       {filledCount>0&&!hasErrors&&<details className="mt-4"><summary className="cursor-pointer">Сравнить режимы · тыс. ₽ с НДС</summary>
       <div className="iv-grid">{pair.map((sum,i)=><div className="iv-tile" key={i}><small>{i?'Подключение':'Строительство'}</small><strong>{sum===null?'—':fmt(sum)}</strong></div>)}</div>
       <small>{pair[1]===null?'Проверьте параметры точки присоединения и наличие ставок C7.1 и C7.2.':'При тех же объёмах. Подключение учитывает налог на прибыль и ставки C7.'}</small>

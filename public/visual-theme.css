@@ -198,3 +198,18 @@ body :is(.v3-box,.iv-tile,.card,.p41-panel) strong{font-variant-numeric:tabular-
 @media print{.pro41{display:none!important}}
 
 @media screen{[hidden].v3-fold,#point41[hidden]{display:none!important}.pro41 .iv-btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--su-a)}#point41,#check41{scroll-margin-top:100px}@media(max-width:620px){#justification-print{overflow-x:auto}#justification-print:before{content:"Таблицу можно листать по горизонтали ↔";font-size:13px}}}
+
+@media screen{body .fold42>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.35;color:var(--su-fg)}
+body .fold42>summary:before{content:"›";font-size:20px;line-height:1;color:var(--su-a)}
+body .fold42[open]>summary:before{transform:rotate(90deg)}
+body .fold42>summary::-webkit-details-marker{display:none}
+body .fold42>summary:focus-visible,body .select42:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:600px){body .su-total{font-variant-numeric:tabular-nums}body .iv-tile{overflow-wrap:anywhere}body .iv-row>*{min-width:0}}}
+
+@media screen{.route42{display:flex;gap:8px;align-items:center;margin-block:8px}.route42 select{flex:1;min-width:0;height:44px;padding:0 10px;border:1px solid var(--su-line);border-radius:10px;background:var(--su-bg);color:var(--su-fg);font-size:16px}
+body .iv-calc .tp-object{margin-block:0!important;padding:0!important}body .iv-calc .tp-object>div{width:100%;min-width:0}
+body .iv-calc .tp-object textarea{min-height:60px!important}
+body .iv-calc>div:has(.tp-object){background:var(--su-bg)!important;border-color:var(--su-line)!important}
+body .iv-calc>div:has(.tp-object)>div{padding:14px!important}
+body .iv-calc details:has(#tp-save-state)>summary{cursor:pointer;min-height:38px;line-height:1.5;padding-block:8px}
+@media(max-width:600px){body .sum42{margin-top:8px}body .sum42>div>div:last-child{font-size:16px!important}}}
