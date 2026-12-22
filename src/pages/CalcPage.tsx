@@ -108,7 +108,7 @@ export default function CalcPage() {
               <div className="text-lg font-semibold">{fmt(totals.base)} тыс. ₽</div>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">ВСЕГО ПО РАСЧЕТУ</div>
+              <div className="text-xs text-muted-foreground">Итого по расчёту</div>
               <div className="text-lg font-semibold text-primary">{fmt(totals.grand)} тыс. ₽</div>
             </div>
           </div>
@@ -121,10 +121,10 @@ export default function CalcPage() {
       </Card>
 
       <section className="iv-screen v3-box">
-      <h3>Разделы расчёта</h3>
+      <h3>Разделы расчёта {phase>=0&&<small className="step43">Шаг {phase+1-(input.mode==='stroy'&&phase===5?1:0)} из {input.mode==='stroy'?5:6}</small>}</h3>
       <div className="route42"><select className="select42" aria-label="Раздел расчёта" value={phase} onChange={e=>move41(Number(e.target.value))}><option value={-1}>Все разделы</option>{steps.map((text,i)=>i===4&&input.mode==='stroy'?null:<option key={text} value={i}>{text}</option>)}</select>
       <button type="button" className="iv-btn" onClick={()=>move41(phase===-1?0:phase)}>{phase===-1?'По шагам':'К разделу'}</button></div>
-      {phase!==-1&&<p className="text-sm">Открыт раздел «{steps[phase]}». Итог учитывает все заполненные разделы.</p>}
+      {phase!==-1&&<p className="text-sm">Итог включает все заполненные разделы.</p>}
       <button className="iv-btn" type="button" onClick={()=>{go41(-1);document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}}>Развернуть заполненные</button>
       {filledCount>0&&!hasErrors&&<details className="mt-4"><summary className="cursor-pointer">Сравнить режимы · тыс. ₽ с НДС</summary>
       <div className="iv-grid">{pair.map((sum,i)=><div className="iv-tile" key={i}><small>{i?'Подключение':'Строительство'}</small><strong>{sum===null?'—':fmt(sum)}</strong></div>)}</div>
@@ -283,7 +283,7 @@ export default function CalcPage() {
         <PointConnection point={input.point} onChange={(p) => set({ point: p })} /></div>
       )}
 
-      <div id="check41" className="iv-tools">{phase!==-1&&<><button className="iv-btn" onClick={()=>move41(phase===5&&input.mode==='stroy'?3:phase-1)}>Назад</button><button className="iv-btn" onClick={()=>move41(phase===5?-1:phase===3&&input.mode==='stroy'?5:phase+1)}>{phase===5?'Все разделы':'Далее'}</button></>}</div>
+      <div id="check41" className="iv-tools" aria-label="Переход между разделами">{phase!==-1&&<><button className="iv-btn" onClick={()=>move41(phase===5&&input.mode==='stroy'?3:phase-1)}>Назад</button><button className="iv-btn" onClick={()=>move41(phase===5?-1:phase===3&&input.mode==='stroy'?5:phase+1)}>{phase===5?'Все разделы':'Далее'}</button></>}</div>
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold">Проверка строк расчёта</CardTitle>

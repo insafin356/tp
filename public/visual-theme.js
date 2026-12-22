@@ -9,7 +9,7 @@ move();new MutationObserver(move).observe(document.getElementById('root'),{child
  if(!theme||document.querySelector('#suite-info'))return
  const b=document.createElement('button');b.type='button';b.id='suite-info';b.innerHTML='<span aria-hidden="true">?</span>';theme.before(b)
  const panel=document.createElement('dialog');panel.id='suite-panel';panel.setAttribute('aria-labelledby','suite-title')
- panel.innerHTML='<form method="dialog"><button aria-label="Закрыть" type="submit">×</button></form><small>INSAFIN 4.2 · 22.12.2026</small><h2 id="suite-title">О приложении</h2><h3>Как работать</h3><p>Выберите подключение или строительство, заполните длины и диаметры. В «Обосновании» доступны исходные расценки, в «Сверке» — контроль по Excel.</p><h3>Связь и доступ</h3><p id="suite-state"></p><p id="suite-access"></p><p id="suite-saved"></p><button type="button" id="suite-update">Проверить обновления</button><p role="status" id="suite-message"></p><small>Разработчик · Сафин Инсаф Фидаэлевич </small>'
+ panel.innerHTML='<form method="dialog"><button aria-label="Закрыть" type="submit">×</button></form><small>INSAFIN 4.3 · 22.12.2026</small><h2 id="suite-title">О приложении</h2><h3>Как работать</h3><p>Выберите подключение или строительство, заполните длины и диаметры. В «Обосновании» доступны исходные расценки, в «Сверке» — контроль по Excel.</p><h3>Связь и доступ</h3><p id="suite-state"></p><p id="suite-access"></p><p id="suite-saved"></p><button type="button" id="suite-update">Проверить обновления</button><p role="status" id="suite-message"></p><small>Разработчик · Сафин Инсаф Фидаэлевич </small>'
  document.body.append(panel)
  const guide=document.createElement('ol');guide.className='iv-guide'
  for(const txt of ["Выберите подключение или строительство.", "Внесите длины и диаметры нужных участков. Для подключения заполните точку присоединения.", "Сверьте начисления в итогах и откройте обоснование."]){const item=document.createElement('li');item.textContent=txt;guide.append(item)}
@@ -41,3 +41,22 @@ function suiteUndo(label,restore){
 window.addEventListener('suite-history',e=>suiteUndo('Расчёт удалён',e.detail))
 window.addEventListener('suite-saved',()=>{const el=document.querySelector('#tp-save-state');if(el)el.textContent='Сохранено · '+new Date().toLocaleTimeString('ru-RU')})
 window.addEventListener('suite-save-error',()=>{const el=document.querySelector('#tp-save-state');if(el)el.textContent='Не удалось сохранить черновик'})
+
+;(()=>{
+ let queued=false
+ function sync(){
+ queued=false
+ const bar=document.querySelector('button.su-total'),value=bar?.querySelector('strong')
+ if(!value)return
+ const header=document.querySelector('header'),top=Math.max(0,header?.getBoundingClientRect().bottom||0)
+ const target=document.querySelector('.sum42>div:last-child>div:last-child')||document.querySelector('.su-cost')
+ const box=target?.getBoundingClientRect()
+ const same=target&&target.textContent.replace(/\s/g,'')===value.textContent.replace(/\s/g,'')
+ const compact=!!(same&&box.height&&box.top>=top&&box.bottom<innerHeight-80&&innerHeight>460)
+ bar.classList.toggle('single43',compact)
+ }
+ function update(){if(!queued){queued=true;requestAnimationFrame(sync)}}
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update)
+ new MutationObserver(update).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','open']})
+ update()
+})()
