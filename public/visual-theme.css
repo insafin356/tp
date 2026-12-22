@@ -242,3 +242,11 @@ body .iv-calc .v3-sub{line-height:1.4;overflow-wrap:anywhere}body #tp-save-state
  @media(prefers-reduced-motion:reduce){html,body,dialog,body :is(.viewport43,.trace43){scroll-behavior:auto!important}}}
 
 @media screen{body .sum42 button.jump44{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}#split44:focus{outline:2px solid var(--su-a);outline-offset:-2px}}
+
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine) {
+ body .visual-toolbar{gap:12px!important}
+ body .iv-calc label,body .iv-calc .tp-object label{font-size:15px!important;font-weight:500;color:hsl(var(--foreground))}
+ body .iv-calc :is(input,textarea,select){font-size:15px!important}
+ body .iv-calc .tp-object textarea{max-width:78ch;display:block;margin-top:6px}
+ body .iv-calc .tp-object input{max-width:68ch}
+}
