@@ -108,7 +108,7 @@ export default function CalcPage() {
               <div className="text-lg font-semibold">{fmt(totals.base)} тыс. ₽</div>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">Итого по расчёту</div>
+              <div className="text-xs text-muted-foreground">{!hasErrors&&totals.totalWithVat>0?<button type="button" className="jump44" aria-label="Итого по расчёту, перейти к составу работ" onClick={()=>{const target=document.getElementById('split44');target?.focus({preventScroll:true});target?.scrollIntoView({block:'center'})}}>Итого по расчёту ↓</button>:'Итого по расчёту'}</div>
               <div className="text-lg font-semibold text-primary">{fmt(totals.grand)} тыс. ₽</div>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function CalcPage() {
       <h3>Разделы расчёта {phase>=0&&<small className="step43">Шаг {phase+1-(input.mode==='stroy'&&phase===5?1:0)} из {input.mode==='stroy'?5:6}</small>}</h3>
       <div className="route42"><select className="select42" aria-label="Раздел расчёта" value={phase} onChange={e=>move41(Number(e.target.value))}><option value={-1}>Все разделы</option>{steps.map((text,i)=>i===4&&input.mode==='stroy'?null:<option key={text} value={i}>{text}</option>)}</select>
       <button type="button" className="iv-btn" onClick={()=>move41(phase===-1?0:phase)}>{phase===-1?'По шагам':'К разделу'}</button></div>
-      {phase!==-1&&<p className="text-sm">Итог включает все заполненные разделы.</p>}
+      {phase!==-1&&<p className="text-sm">Заполните нужные позиции. При смене раздела введённые объёмы сохраняются в расчёте.</p>}
       <button className="iv-btn" type="button" onClick={()=>{go41(-1);document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}}>Развернуть заполненные</button>
       {filledCount>0&&!hasErrors&&<details className="mt-4"><summary className="cursor-pointer">Сравнить режимы · тыс. ₽ с НДС</summary>
       <div className="iv-grid">{pair.map((sum,i)=><div className="iv-tile" key={i}><small>{i?'Подключение':'Строительство'}</small><strong>{sum===null?'—':fmt(sum)}</strong></div>)}</div>
@@ -275,8 +275,8 @@ export default function CalcPage() {
           />
         </CardContent>
       </Card></details>
-      {!hasErrors && totals.totalWithVat>0 && <section className="v3-box"><h3>Состав работ с НДС · тыс. ₽</h3>
-      {([['СМР',totals.smrWithVat],['ПИР',totals.pirWithVat]] as const).map(([label,n])=><div key={label} className="v3-track">{label} · <b>{fmt(n)}</b><progress max={totals.totalWithVat} value={Math.max(n,0)}/></div>)}<small>Только СМР и ПИР. Все начисления — в «Итогах».</small></section>}
+      {!hasErrors && totals.totalWithVat>0 && <section className="v3-box" id="split44" tabIndex={-1}><h3>Состав работ с НДС · тыс. ₽</h3>
+      {([['СМР',totals.smrWithVat],['ПИР',totals.pirWithVat]] as const).map(([label,n])=><div key={label} className="v3-track">{label} · <b>{fmt(n)}</b> · {(100*n/totals.totalWithVat).toLocaleString('ru-RU',{maximumFractionDigits:1})}%<progress aria-label={label} max={totals.totalWithVat} value={Math.max(n,0)}/></div>)}<small>Только СМР и ПИР. Все начисления — в «Итогах».</small></section>}
       {input.mode !== 'stroy'  && (
         <div id="point41" hidden={phase!==-1&&phase!==4}><div className="iv-tile pro41"><b>Точка присоединения · условная схема</b>
 <svg viewBox="0 0 300 56" width="100%" aria-hidden="true" style={{maxWidth:420}}><path d="M25 5V52M25 30H276" stroke="currentColor" strokeWidth="4"/><circle cx="25" cy="30" r="9" fill="var(--su-a)"/><path d="M254 26L275 6L296 26V50H254Z" fill="var(--su-bg)" stroke="currentColor" strokeWidth="2"/><text x="60" y="21" fill="currentColor" fontSize="13">К объекту</text></svg></div>

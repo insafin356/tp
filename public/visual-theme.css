@@ -237,3 +237,8 @@ body .iv-calc #check41:empty{display:none}body .iv-calc #check41 button{min-heig
 body .iv-calc #check41 button:last-child{background:var(--su-a)!important;color:var(--su-bg)!important}
 body .iv-calc details.tp-section{scroll-margin-top:185px}body .iv-calc details.tp-section>div{border:0!important;box-shadow:none!important}
 body .iv-calc .v3-sub{line-height:1.4;overflow-wrap:anywhere}body #tp-save-state{display:inline-block;margin-left:5px;font-weight:400}}
+
+@media screen{@media(forced-colors:active){body :is(button,input,select,textarea,summary):focus-visible{outline:3px solid Highlight!important}}
+ @media(prefers-reduced-motion:reduce){html,body,dialog,body :is(.viewport43,.trace43){scroll-behavior:auto!important}}}
+
+@media screen{body .sum42 button.jump44{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}#split44:focus{outline:2px solid var(--su-a);outline-offset:-2px}}
