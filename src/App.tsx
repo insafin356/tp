@@ -22,7 +22,7 @@ const TABS: { id: Tab; label: string }[] = [
 function Landing({ onSelect }: { onSelect: (mode: 'tp' | 'stroy') => void }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 py-8">
-      <h1 className="text-center text-lg font-bold leading-snug sm:text-xl">
+      <h1 className="iv-title"><img src={import.meta.env.BASE_URL+"icon-192.png"} width={44} height={44} alt=""/>
         ТП — расчёт стоимости подключения и строительства газопровода
       </h1>
       <p className="text-center text-sm text-muted-foreground">Выберите задачу для нового расчёта</p>

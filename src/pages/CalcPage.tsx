@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useApp } from '@/store/AppState';
-import { emptyInput, sectionDiamOptions } from '@/engine/engine';
+import { computeRows, computeTotals, emptyInput, sectionDiamOptions } from '@/engine/engine';
 import { fmt } from '@/lib/format';
 import { useMemo, useState } from 'react';
 import { NumberField, PointConnection, SectionGroup } from './components';
@@ -40,6 +40,21 @@ export default function CalcPage() {
 
   const ehzRow = rows.find((r) => r.key === 'ehz');
   const filledCount = rows.length;
+  const pair=useMemo(()=> {
+    const byMode=(mode:'tp'|'stroy')=>{
+      const source={...input,mode},lines=computeRows(ref,source);
+      if(!lines.length||lines.some(r=>r.error))return null;
+      const t=computeTotals(ref,source,lines);
+      return mode==='tp'&&(t.c71Rate===null||t.c72Rate===null)?null:t.grand;
+    };
+    return [byMode('stroy'),byMode('tp')];
+  },[input,ref]);
+  const jumpSection=(index:number)=>{
+    const el=document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold')[index];
+    if(!el)return;
+    el.open=true;el.querySelector('summary')?.focus({preventScroll:true});el.scrollIntoView({block:'start'});
+  };
+
   const sectionCost=(key:string)=>{
    const lines=rows.filter(r=>r.key.replace(/[0-9]+$/,'')===key);
    if(!lines.length)return 'Нет позиций';
@@ -47,7 +62,7 @@ export default function CalcPage() {
   };
 
   return (
-    <div className="space-y-4 pb-4">
+    <div className="space-y-4 pb-4 iv-calc">
       <Card className="border-primary/40 bg-primary/5">
         <CardContent className="pt-4">
           {undo && JSON.stringify(undo.clean)===JSON.stringify(input) && <Button onClick={()=>{setInput(()=>undo.restored);setUndo(null)}}>Вернуть очищенный расчёт</Button>}
@@ -95,6 +110,18 @@ export default function CalcPage() {
         </CardContent>
       </Card>
 
+      <section className="iv-screen v3-box">
+      <h3>Маршрут расчёта</h3>
+      <div className="iv-tools">{['1 · Сталь','2 · ПЭ для ТП','3 · Полиэтилен','4 · Дополнительно'].map((text,i)=><button type="button" className="iv-btn" key={text} onClick={()=>jumpSection([0,6,8,12][i])}>{text}</button>)}</div>
+      <button className="iv-btn" type="button" onClick={()=>document.querySelectorAll<HTMLDetailsElement>('.iv-calc>details.v3-fold').forEach(el=>{if(el.classList.contains('tp-section'))el.open=!!el.querySelector('.v3-sub')?.textContent?.startsWith('Позиций')})}>Только заполненные участки</button>
+      {filledCount>0&&!hasErrors&&<details className="mt-4"><summary className="cursor-pointer">Сравнить режимы · тыс. ₽ с НДС</summary>
+      <div className="iv-grid">{pair.map((sum,i)=><div className="iv-tile" key={i}><small>{i?'Подключение':'Строительство'}</small><strong>{sum===null?'—':fmt(sum)}</strong></div>)}</div>
+      <small>{pair[1]===null?'Проверьте параметры точки присоединения и наличие ставок C7.1 и C7.2.':'При тех же объёмах. Подключение учитывает налог на прибыль и ставки C7.'}</small>
+      </details>}
+      {rows.some(r=>/^(steel|pe|tp)/.test(r.key))&&<details className="mt-4"><summary className="cursor-pointer">Схема участков</summary>
+      <small>Порядок строк расчёта, без привязки к местности</small>
+      {rows.filter(r=>/^(steel|pe|tp)/.test(r.key)).map(r=><div key={r.key} className="iv-row"><span style={{borderLeft:'4px solid var(--su-a)',paddingLeft:10}}>{r.label} · Ø {r.diam}</span><b>{r.volume} {r.unit}</b></div>)}</details>}
+      </section>
       <div className="flex flex-wrap gap-2 text-[11px] font-medium">
         <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-blue-900">■ ПЭ (полиэтилен)</span>
         <span className="rounded-full border border-green-200 bg-green-50 px-2 py-1 text-green-900">■ Сталь</span>
